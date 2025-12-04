@@ -60,9 +60,16 @@ def infer_schema(items, root_table_name):
                 fk_cols = []
                 for p_col in parent_pk_cols:
                     fk_col_name = f"parent_{p_col}"
-                    # Parent PK type? If root, it's ObjectId (VARCHAR(24)). If child, it's INT.
-                    # We can infer or just default to VARCHAR(255) to be safe.
-                    tables[table_name]["columns"][fk_col_name] = "VARCHAR(255)"
+                    fk_col_name = f"parent_{p_col}"
+                    
+                    # Look up parent PK type
+                    parent_pk_type = "VARCHAR(255)" # Default
+                    if parent_table in tables and p_col in tables[parent_table]["columns"]:
+                        parent_pk_type = tables[parent_table]["columns"][p_col]
+                        # Strip AUTO_INCREMENT if present
+                        parent_pk_type = parent_pk_type.replace(" AUTO_INCREMENT", "")
+                    
+                    tables[table_name]["columns"][fk_col_name] = parent_pk_type
                     fk_cols.append(fk_col_name)
                 
                 tables[table_name]["fk"].append({
