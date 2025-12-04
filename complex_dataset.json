@@ -1,0 +1,121 @@
+[
+    {
+        "id": "user_001",
+        "name": "Alice Smith",
+        "isActive": true,
+        "profile": {
+            "age": 30,
+            "bio": "Software Engineer",
+            "preferences": {
+                "theme": "dark",
+                "notifications": {
+                    "email": true,
+                    "sms": false
+                }
+            }
+        },
+        "tags": [
+            "developer",
+            "python",
+            "aws"
+        ],
+        "roles": [
+            {
+                "role_id": "r1",
+                "name": "Admin",
+                "permissions": [
+                    "read",
+                    "write",
+                    "delete"
+                ]
+            },
+            {
+                "role_id": "r2",
+                "name": "Editor",
+                "permissions": [
+                    "read",
+                    "write"
+                ]
+            }
+        ],
+        "projects": [
+            {
+                "project_id": "p1",
+                "name": "Migration Tool",
+                "milestones": [
+                    {
+                        "name": "Planning",
+                        "status": "completed",
+                        "tasks": [
+                            {
+                                "id": "t1",
+                                "title": "Design Schema"
+                            },
+                            {
+                                "id": "t2",
+                                "title": "Setup Repo"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Development",
+                        "status": "in-progress",
+                        "tasks": [
+                            {
+                                "id": "t3",
+                                "title": "Implement Core"
+                            },
+                            {
+                                "id": "t4",
+                                "title": "Write Tests"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "history": {
+            "logins": [
+                {
+                    "ts": 1672531200,
+                    "ip": "10.0.0.1"
+                },
+                {
+                    "ts": 1672617600,
+                    "ip": "10.0.0.2"
+                }
+            ],
+            "edits": [
+                {
+                    "ts": 1672704000,
+                    "file": "main.py"
+                }
+            ]
+        }
+    },
+    {
+        "id": "user_002",
+        "name": "Bob Jones",
+        "isActive": false,
+        "profile": {
+            "age": 45,
+            "bio": "Manager",
+            "preferences": {
+                "theme": "light",
+                "notifications": {
+                    "email": true,
+                    "sms": true
+                }
+            }
+        },
+        "tags": [
+            "management"
+        ],
+        "roles": [],
+        "projects": [],
+        "history": {
+            "logins": [],
+            "edits": []
+        }
+    }
+]
